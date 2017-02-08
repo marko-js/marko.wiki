@@ -8,10 +8,6 @@ This allows Marko to catch potential problems as early as possible, but it does 
 
 If you are wanting to use an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Custom_Elements) in your Marko template and you want the element to passthrough then you will need to register the custom element. Simply create a `html-elements.json` in the same directory or a higher up directory and register the tag as shown below.
 
-For example:
-
-Input template:
-
 _src/components/hello/index.marko:_
 
 ```xml
