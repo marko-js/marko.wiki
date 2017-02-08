@@ -1,5 +1,3 @@
-# Error: Unrecognized tag
-
 When Marko encounters an unrecognized tag at compile-time it will throw an error by default. For example:
 
 ```
