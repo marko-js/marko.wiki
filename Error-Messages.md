@@ -1,1 +1,1 @@
-* [[Error: Unrecognized tag|Error:-Unrecognized-Tag]]
+* [[Unrecognized tag|Error:-Unrecognized-Tag]]
