@@ -1,3 +1,5 @@
+> **Not expecting a tag?** If you're writing text at the root of a template, remember, Marko starts in concise mode and any text not prefixed with `--` will be parsed as a tag declaration.
+
 When Marko encounters an unrecognized tag at compile-time it will throw an error by default. For example:
 
 ```
