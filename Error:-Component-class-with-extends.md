@@ -1,6 +1,6 @@
 The following component class definition will result in an error in a single-file UI component because `extends` is not allowed:
 
-```js
+```jsx
 class MyComponent extends MyBaseComponent {
 }
 
