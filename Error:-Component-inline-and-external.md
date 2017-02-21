@@ -1,0 +1,1 @@
+A component can only have an inline `class { }` or an external `component.js`, but not both.
