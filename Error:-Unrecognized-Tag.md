@@ -10,20 +10,21 @@ Marko will only discover tags from packages that are listed as `dependencies` or
 
 While throwing on unrecognized tags allows Marko to catch potential problems as early as possible, it does require that Marko be aware of all of the possible tag names (including tag names for standard HTML elements, Marko UI components and custom HTML elements).
 
-If you are using an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Custom_Elements) in your Marko template, you will need to register the custom element. Simply create a `html-elements.json` in the same directory or a higher up directory and register the tag as shown below.
+# Web Components / AMP Components
+Tags you wish to explicitly pass through as is, such as web components, you can provide Marko with a hint via an `html-elements.json` file. To register the custom element create a `html-elements.json` in the same directory or a higher up directory and register the tag as shown below.
 
 _src/components/hello/index.marko:_
 
-```xml
-<my-custom-element name="Frank" />
+```html
+<amp-app-banner layout="nodisplay" id="demo-app-banner-2134">
 ```
 
 _src/html-elements.json:_
 
 ```json
 {
-  "<my-custom-element>": {}
+  "<amp-app-banner>": {}
 }
 ```
 
-With that change in place, the Marko compiler will not complain that the `<my-custom-element>` tag is unrecognized.
+With that change in place, the Marko compiler will not complain that the `<my-custom-element>` tag is unrecognized and instead output the tag as if it was a regular html tag.
