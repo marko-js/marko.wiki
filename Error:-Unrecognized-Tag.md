@@ -11,7 +11,7 @@ Marko will only discover tags from packages that are listed as `dependencies` or
 While throwing on unrecognized tags allows Marko to catch potential problems as early as possible, it does require that Marko be aware of all of the possible tag names (including tag names for standard HTML elements, Marko UI components and custom HTML elements).
 
 # Web Components / AMP Components
-Tags you wish to explicitly pass through as is, such as web components, you can provide Marko with a hint via an `html-elements.json` file. To register the custom element create a `html-elements.json` in the same directory or a higher up directory and register the tag as shown below.
+For tags you wish to explicitly pass through as is, such as web components, you can provide Marko with a hint via an `html-elements.json` file. To register the custom element create a `html-elements.json` in the same directory or a higher up directory and register the tag as shown below.
 
 _src/components/hello/index.marko:_
 
