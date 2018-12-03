@@ -27,4 +27,4 @@ _src/html-elements.json:_
 }
 ```
 
-With that change in place, the Marko compiler will not complain that the `<my-custom-element>` tag is unrecognized and instead output the tag as if it was a regular html tag.
+With that change in place, the Marko compiler will not complain that the `<amp-app-banner>` tag is unrecognized and instead output the tag as if it was a regular html tag.
