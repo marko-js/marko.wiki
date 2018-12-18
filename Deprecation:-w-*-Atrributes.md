@@ -1,5 +1,7 @@
 #### `w-id` → `key`
 
+The `w-id` attribute has been deprecated in favor of using the `key` attribute as shown below:
+
 **Old:**
 
 ```marko
@@ -15,6 +17,8 @@
 Related Docs: http://markojs.com/docs/components/#codekeycode
 
 #### `w-for` → `for:scoped`
+
+The `w-for` attribute has been deprecated in favor of using the `for:scoped` attribute as shown below:
 
 **Old:**
 
@@ -33,6 +37,8 @@ Related Docs: http://markojs.com/docs/components/#codekeycode
 Related Docs: http://markojs.com/docs/components/#codekeycode_1
 
 #### `widget.elId` → `:scoped`
+
+The `*=widget.elId("someId")` has been deprecated in favor of using the `*:scoped="someId"` modifier as shown below:
 
 You can use `:scoped` on any attribute to reference a scoped value.  This value will be unique to this component instance and is useful for other attributes that take an `id` to reference, so you can use a scoped `id` instead.
 
@@ -54,6 +60,8 @@ Related Docs: http://markojs.com/docs/components/#codekeycode_1
 
 #### `w-preserve` → `no-update`
 
+The `w-preserve` attribute has been deprecated in favor of using the `no-update` attribute as shown below:
+
 **Old:**
 
 ```marko
@@ -72,6 +80,8 @@ Related Docs: http://markojs.com/docs/components/#codekeycode_1
 
 #### `w-preserve-attrs` → `:no-update`
 
+The `w-preserve-attrs` attribute has been deprecated in favor of using the `:no-update` modifier as shown below:
+
 **Old:**
 
 ```marko
@@ -89,6 +99,8 @@ Related Docs: http://markojs.com/docs/components/#codekeycode_1
 ```
 
 #### `w-on-*` → `on-*()`
+
+The `w-on-*` attribute has been deprecated in favor of using the `on-*()` attribute as shown below:
 
 **Old:**
 
