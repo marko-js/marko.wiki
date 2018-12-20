@@ -14,7 +14,7 @@ getInitialBody(input, out) {
 
 ```marko
 <button>
-   <w-body/>
+   <div w-body/>
 </button>
 ```
 
