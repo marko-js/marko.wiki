@@ -3,7 +3,7 @@ The `<include>` tag has been deprecated in favor of using either the `<${dynamic
 Here are some examples of how you can migrate your existing code:
 
 
-#### When using include to render another template via providing a string path.
+### When using include to render another template via providing a string path.
 
 **Old:**
 ```marko
@@ -21,7 +21,7 @@ import Layout from "../../layouts/site-layout.marko"
 </>
 ```
 
-#### When using include to render a dynamic renderBody.
+### When using include to render a dynamic renderBody.
 
 **Old:**
 ```marko
@@ -33,7 +33,7 @@ import Layout from "../../layouts/site-layout.marko"
 <${input.body}/>
 ```
 
-#### When using include to write an arbitrary string.
+### When using include to write an arbitrary string.
 
 **Old:**
 ```marko
