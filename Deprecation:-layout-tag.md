@@ -1,4 +1,4 @@
-The `layout` tags have been deprecated in favor of using `<${dynamic}/>` as shown below:
+The `layout` tags have been deprecated and replaced with first class language support.
 
 #### `<layout-use>` → Layout components with `<@tags>` (or `import`)
 
