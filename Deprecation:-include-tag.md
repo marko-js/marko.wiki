@@ -1,4 +1,4 @@
-The `<include>` tag has been deprecated in favor of using either the `<${dynamic}/>` tag or a `${placeholder}.
+The `<include>` tag has been deprecated in favor of using either the `<${dynamic}/>` tag or a `${placeholder}`.
 
 Here are some examples of how you can migrate your existing code:
 
