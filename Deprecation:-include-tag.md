@@ -9,7 +9,7 @@ Here are some examples of how you can migrate your existing code:
 ```marko
 <include('../../layouts/site-layout.marko')>
     Hello World
-</layout-use>
+</include>
 ```
 
 **New:**
