@@ -21,6 +21,24 @@ import Layout from "../../layouts/site-layout.marko"
 </>
 ```
 
+### When using `data` to send in an object to be used inside template as (e.g. `data.foo`)
+
+```marko
+<include('../../layouts/site-layout.marko', data)>
+    Hello World
+</include>
+```
+
+**New:**
+```marko
+import Layout from "../../layouts/site-layout.marko"
+
+<${Layout} ...data>
+  Hello World
+</>
+```
+
+
 ### When using include to render a dynamic renderBody.
 
 **Old:**
