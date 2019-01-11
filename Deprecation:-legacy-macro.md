@@ -1,4 +1,4 @@
-Macro's syntax has changed to better align with the rest of the language. Specifically it now used the new `tag params`.
+Macro's syntax has changed to better align with the rest of the language. Specifically it now uses the new `tag params`.
 
 **Old:**
 ```marko
