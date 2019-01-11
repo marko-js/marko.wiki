@@ -18,3 +18,17 @@ Macro's syntax has changed to better align with the rest of the language. Specif
 
 <greeting firstName="Michael" lastName="Rawlings"/>
 ```
+
+### `<macro-body>`
+
+The `<macro-body>` tag is now no longer needed as the parameters provided to a `<macro>` tag are consistent with that of a template. You can render the body content of a modern `<macro>` tag like so:
+
+```marko
+<macro({ renderBody }) name="heading">
+  <h1 class="fancy-heading">
+    <${renderBody}/>
+  </h1>
+</macro>
+
+<heading>Hello!</heading>
+```
