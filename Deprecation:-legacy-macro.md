@@ -12,7 +12,7 @@ Macro's syntax has changed to better align with the rest of the language. Specif
 
 **New:**
 ```marko
-<macro({ firstName, lastName }) name="greeting">
+<macro|{ firstName, lastName }| name="greeting">
   Hello ${firstName} ${lastName}!
 </macro>
 
@@ -24,7 +24,7 @@ Macro's syntax has changed to better align with the rest of the language. Specif
 The `<macro-body>` tag is now no longer needed as the parameters provided to a `<macro>` tag are consistent with that of a template. You can render the body content of a modern `<macro>` tag like so:
 
 ```marko
-<macro({ renderBody }) name="heading">
+<macro|{ renderBody }| name="heading">
   <h1 class="fancy-heading">
     <${renderBody}/>
   </h1>
