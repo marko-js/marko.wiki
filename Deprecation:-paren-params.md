@@ -1,4 +1,4 @@
-Macro's syntax has changed to better align with the rest of the language. Specifically it now is consistent with the new `tag params` feature for providing values to body content.
+This warning will only be displayed for tags that have opted into using the experimental tag parameters using parenthesis. This feature is now fully enabled however the syntax has changed to use `|pipes|` to avoid conflicting with other language features.
 
 **Old:**
 ```marko
