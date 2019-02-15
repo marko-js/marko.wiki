@@ -1,25 +1,35 @@
-Macro's syntax has changed to better align with the rest of the language. Specifically it now is consistent with the new `tag params` feature for providing values to body content.
+Macro's syntax has changed to better align with the rest of the language. Specifically it now is consistent with the new tag params feature for providing values to body content.
 
 **Old:**
+
 ```marko
-<match-media({ portrait, landscape })
-  portrait="(orientation: portrait)"
-  landscape="(orientation: landscape)"
->
+<macro greeting(firstName, lastName)>
+  Hello ${firstName} ${lastName}!
+</macro>
 
-  <!-- Render based on portrait or landscape -->
-
-</match-media>
+<greeting firstName="Michael" lastName="Rawlings"/>
+<greeting("Michael", "Rawlings"/>
 ```
 
 **New:**
+
 ```marko
-<match-media|{ portrait, landscape }|
-  portrait="(orientation: portrait)"
-  landscape="(orientation: landscape)"
->
+<macro({ firstName, lastName }) name="greeting">
+  Hello ${firstName} ${lastName}!
+</macro>
 
-  <!-- Render based on portrait or landscape -->
+<greeting firstName="Michael" lastName="Rawlings"/>
+<macro-body>
+```
 
-</match-media>
+The <macro-body> tag is now no longer needed as the parameters provided to a <macro> tag are consistent with that of a template. You can render the body content of a modern <macro> tag like so:
+
+```marko
+<macro({ renderBody }) name="heading">
+  <h1 class="fancy-heading">
+    <${renderBody}/>
+  </h1>
+</macro>
+
+<heading>Hello!</heading>
 ```
