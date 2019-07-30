@@ -21,4 +21,4 @@ static function sum(a, b) {
 <div>The sum of 1 + 2 is ${sum(1, 2)}</div>
 ```
 
-For more information checkout out https://github.com/marko-js/marko/issues/547.
+For more information, check out [issue #547](https://github.com/marko-js/marko/issues/547).
