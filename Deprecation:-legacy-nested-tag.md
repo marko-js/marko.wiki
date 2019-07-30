@@ -1,4 +1,4 @@
-The nested tag syntax has changed in Marko 4 to use the `<@tag>` syntax. Previously the syntax was `<parent-tag-name:nested-tag-name>`.
+The nested tag syntax changed in Marko 4 to use [the newer `<@tag>` attribute tag syntax](https://markojs.com/docs/syntax/#attribute-tag). Previously, the syntax was `<parent-tag-name:nested-tag-name>`.
 
 **Old:**
 
@@ -19,4 +19,3 @@ The nested tag syntax has changed in Marko 4 to use the `<@tag>` syntax. Previou
     </@nested-tag>
 </my-tag>
 ```
-Related Docs: https://markojs.com/docs/core-tags/#layouts-with-nested-attributes
