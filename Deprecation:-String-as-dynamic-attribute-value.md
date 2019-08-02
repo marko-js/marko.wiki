@@ -21,11 +21,11 @@ Instead, use [boolean attributes](https://markojs.com/docs/syntax/#boolean-attri
 ## Providing multiple dynamic attributes
 
 ```marko
-<div ${`x=${foo} y="bar"`}/>
+<img ${`src=${markoLogoUrl} alt="Marko"`}/>
 ```
 
 Instead, use [dynamic spread attributes](https://markojs.com/docs/syntax/#dynamic-attributes) with an object.
 
 ```marko
-<div ...{ x: foo, y: "bar" }/>
+<img ...{ src: markoLogoUrl, alt: "Marko" }/>
 ```
