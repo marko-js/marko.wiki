@@ -1,11 +1,41 @@
-Directly rendering by passing around the `out` variable within a template has been deprecated in favor of using the `<${dynamic}>` tag. Manually rendering can create code that is hard to follow and impossible for Marko to optimize.
+Directly rendering by passing around the `out` variable within a template is deprecated in favor of [the `<${dynamic}>` syntax for dynamic tagnames](https://markojs.com/docs/syntax/#dynamic-tagname).
 
-Here are some examples of how you can migrate your existing code to use the dynamic tag:
+Manual rendering can create code that is hard to follow and impossible for Marko to optimize.
 
-1. `input.renderBody(out)` ➔ `<${input}/>`
-2. `input.renderThing(out)` ➔ `<${input.renderThing}/>`
-3. `input.renderBody(out, attrs)` ➔ `<${input} ...attrs/>`
-4. `renderBody(out)` ➔ `<${renderBody}/>`
-5. `input.template.render({ a: "b" }, out)` ➔ `<${input.template} a="b"/>`
-6. `input.template.renderer({ a: "b" }, out)` ➔ `<${input.template} a="b"/>`
-7. `input.barRenderer({ a: "b" }, out)` ➔ `<${{ render: input.barRenderer }} a="b"/>`
+Here are some examples of how you can migrate existing code to use dynamic tagnames and [dynamic attributes](https://markojs.com/docs/syntax/#dynamic-attributes):
+
+1. ```marko
+   input.renderBody(out)
+   …becomes:
+   <${input}/>
+   ```
+2. ```marko
+   input.renderThing(out)
+   …becomes:
+   <${input.renderThing}/>
+   ```
+3. ```marko
+   input.renderBody(out, attrs)
+   …becomes:
+   <${input} ...attrs/>
+   ```
+4. ```marko
+   renderBody(out)
+   …becomes:
+   <${renderBody}/>
+   ```
+5. ```marko
+   input.template.render({ a: "b" }, out)
+   …becomes:
+   <${input.template} a="b"/>
+   ```
+6. ```marko
+   input.template.renderer({ a: "b" }, out)
+   …becomes:
+   <${input.template} a="b"/>
+   ```
+7. ```marko
+   input.barRenderer({ a: "b" }, out)
+   …becomes:
+   <${{ render: input.barRenderer }} a="b"/>
+   ```
