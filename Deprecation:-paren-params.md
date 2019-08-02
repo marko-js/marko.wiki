@@ -1,25 +1,21 @@
-This warning will only be displayed for tags that have opted into using the experimental tag parameters using parenthesis. This feature is now fully enabled however the syntax has changed to use `|pipes|` to avoid conflicting with other language features.
+This warning is only displayed for older tags that opted into using the old experimental parentheses tag parameters.
 
-**Old:**
+[This feature is now fully enabled](https://markojs.com/docs/syntax/#parameters), but the syntax changed to use `|pipes|` to avoid conflicting with other language features.
+
+Migrating should be as straightforward as replacing the wrapping parentheses:
+
 ```marko
 <match-media({ portrait, landscape })
   portrait="(orientation: portrait)"
   landscape="(orientation: landscape)"
 >
-
-  <!-- Render based on portrait or landscape -->
-
-</match-media>
 ```
 
-**New:**
+…with wrapping pipes:
+
 ```marko
 <match-media|{ portrait, landscape }|
   portrait="(orientation: portrait)"
   landscape="(orientation: landscape)"
 >
-
-  <!-- Render based on portrait or landscape -->
-
-</match-media>
 ```
