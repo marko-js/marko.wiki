@@ -1,4 +1,4 @@
-The inline control flow attributes `if`, `while`, and `for` a deprecated in favor of their tag counterparts: `<if>`, `<while>`, and `<for>`.
+The inline control flow attributes `if`, `while`, and `for` are deprecated in favor of their tag counterparts: [`<if>`](https://markojs.com/docs/core-tags/#if-else-if-else), [`<while>`](https://markojs.com/docs/core-tags/#while), and [`<for>`](https://markojs.com/docs/core-tags/#for).
 
 Here’s an example of how to migrate (and hopefully illustrates why you should):
 
