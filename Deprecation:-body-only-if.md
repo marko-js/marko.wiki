@@ -1,11 +1,23 @@
-Calling a tag with body-only-if attribute has been deprecated in favor of using dynamic tag names.
-In order to not render a tag, but to render the body you should pass a null dynamic tag attribute
+Calling a tag with the `body-only-if` attribute is deprecated in favor of [dynamic tagnames](https://markojs.com/docs/syntax/#dynamic-tagname).
 
-Here are some examples of how to do it
+In order to not render a tag, but to render [its body content](https://markojs.com/docs/body-content/), pass `null` for its dynamic tagname.
 
-1. `<span body-only-if(input.skip)>Body</span>` ➔ `<${input.skip ? null : 'span'>Body</>`
-2. `<MyComponent body-only-if(input.skip)>ComponentBody</MyComponent>` ➔ 
-`import MyComponent from './path/to/component'
-<${input.skip ? null : MyComponent}>ComponentBody</>`
+Here’s a a use-case you may have experienced when making web pages: rendering what’s normally a navigation link as plain text if the user is already where the link points to.
 
-We recommend putting a state variable in component and either setting that as null or as the given tag to render in order to make the code neater. 
+```marko
+<a body-only-if(input.url === request.url) 
+   href=input.url
+>
+  Body
+</a>
+```
+
+The new syntax to achieve this:
+
+```marko
+<${input.url === request.url ? null : 'a'}
+  href=input.url
+>
+  Body
+</>
+```
