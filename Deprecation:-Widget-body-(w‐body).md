@@ -1,32 +1,29 @@
 #### Widget body
 
-The `w-body` attribute is deprecated in favor of using `<${dynamicTag}/>` as shown below.
+The `w-body` attribute is deprecated in favor of [the `<${dynamicTagname}/>` syntax](https://markojs.com/docs/syntax/#dynamic-tagname).
 
-**Old:**
 
 ```js
-// ...
 getInitialBody(input, out) {
    return input.renderBody || input.label
 }
-//
 ```
 
 ```marko
 <button>
-   <div w-body/>
+  <span w-body/>
 </button>
 ```
 
-**New:**
+…becomes:
 
 ```marko
 <button>
-   <if(input.renderBody)>
-      <${input.renderBody}/>
-   </if>
-   <else>
-      ${input.label}
-   </else>
+  <if(input.renderBody)>
+    <${input.renderBody}/>
+  </if>
+  <else>
+    ${input.label}
+  </else>
 </button>
 ```
