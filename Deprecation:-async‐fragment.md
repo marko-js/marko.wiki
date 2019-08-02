@@ -1,5 +1,3 @@
-<!-- --- title: foop -->
-
 The `<async-fragment>` tag and its friends are deprecated in favor of [the `<await>` tag](https://markojs.com/docs/core-tags/#await).
 
 The effect of the new tags is the same as their deprecated equivalents.
