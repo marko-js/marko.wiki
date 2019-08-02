@@ -1,1 +1,0 @@
-To automatically fix deprecated marko syntax, try [the `marko migrate` command from the CLI](https://github.com/marko-js/cli/blob/master/packages/migrate/README.md).
