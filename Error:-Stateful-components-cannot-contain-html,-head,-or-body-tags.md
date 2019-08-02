@@ -1,8 +1,6 @@
-You will see this error if you have a template that is both a stateful class component and contains `<html>`, `<head>`, or `<body>`.  Marko does not currently support full-page diffing.
+You will see this error if you have a template that is both a [stateful](https://markojs.com/docs/state/) class component and contains `<html>`, `<head>`, or `<body>` elements. Marko does not currently support full-page diffing.
 
-_page.marko_
 ```marko
-// could also be in component.js
 class {
   onCreate() { this.state = { count:0 } }
   increment() { this.state.count++ }
@@ -12,16 +10,16 @@ class {
 <html>
 <body>
   <h1>Hello, counter</h1>
-  <div>${state.count}</div>
+  <output>${state.count}</output>
   <button on-click('increment')>++</button>
 </body>
 </html>
 ```
 
-In order to resolve this error, you should extract the dynamic part to a deeper portion of the tree:
+To fix this error, extract the dynamic part to a deeper portion of the tree:
 
-_page.marko_
 ```marko
+// page.marko
 <!doctype>
 <html>
 <body>
@@ -31,23 +29,21 @@ _page.marko_
 </html>
 ```
 
-_components/counter.marko_
 ```marko
+// components/counter.marko
 class {
   onCreate() { this.state = { count:0 } }
   increment() { this.state.count++ }
 }
 
-<div>${state.count}</div>
+<output>${state.count}</output>
 <button on-click('increment')>++</button>
 ```
 
----
+You will also see this error if a class component renders another component with `<html>`, `<head>`, or `<body>`. This is most common with layout components:
 
-You will also see this error if a class component renders another component with `<html>`, `<head>`, or `<body>`.  This is most common with layout components:
-
-_page.marko_
 ```marko
+// page.marko
 class {
   onCreate() { this.state = { count:0 } }
   increment() { this.state.count++ }
@@ -55,13 +51,13 @@ class {
 
 <layout>
   <h1>Hello, counter</h1>
-  <div>${state.count}</div>
+  <output>${state.count}</output>
   <button on-click('increment')>++</button>
 </layout>
 ```
 
-_components/layout.marko_
 ```marko
+// components/layout.marko
 <!doctype>
 <html>
 <body>
