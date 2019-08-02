@@ -1,4 +1,4 @@
-The inline control flow attributes `if`, `while`, and `for` areted in favor of their tag counterparts: `<if>`, `<while>`, and `<for>`.
+The inline control flow attributes `if`, `while`, and `for` a deprecated in favor of their tag counterparts: `<if>`, `<while>`, and `<for>`.
 
 Here’s an example of how to migrate (and hopefully illustrates why you should):
 
