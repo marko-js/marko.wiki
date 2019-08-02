@@ -5,13 +5,15 @@ The effect of the new tags is the same as their deprecated equivalents.
 ## Asynchronous data providers
 
 ```marko
-<async-fragment data-provider=data.someData var="someVar" />
+<async-fragment data-provider=input.someData var="someVar" />
 ```
 
-Instead, use:
+Instead, use the `<@then>` [attribute tag](https://markojs.com/docs/syntax/#attribute-tag) with a [parameter](https://markojs.com/docs/syntax/#parameters) to rename the variable:
 
 ```marko
-<await (someVar from data.someData) />
+<await(input.someData)>
+  <@then|someVar|></@then>
+</await>
 ```
 
 ## Asynchronous delivery of server-rendered templates
@@ -43,7 +45,7 @@ Instead, use:
 ## Errors
 
 ```marko
-<async-fragment-error>Request errored</async-fragment-error />
+<async-fragment-error>Request errored</async-fragment-error>
 ```
 
 Promise rejections now display content with `<@catch>` attribute tags:
