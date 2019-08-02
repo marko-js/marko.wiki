@@ -1,6 +1,6 @@
-### Deprecate `<script template-helpers>` and `<script marko-init>`
+`<script template-helpers>` and `<script marko-init>` are deprecated in favor of [`static`](https://markojs.com/docs/syntax/#static-javascript) and [`class`](https://markojs.com/docs/class-components/#single-file-components) blocks.
 
-Old:
+The old `template-helpers` attribute:
 
 ```html
 <script template-helpers>
@@ -9,16 +9,17 @@ Old:
    }
 </script>
 
-<div>The sum of 1 + 2 is ${sum(1, 2)}</div>
+<output>The sum of 1 + 2 is ${sum(1, 2)}</output>
 ```
 
-New:
+…is replaced with the `static` marker:
+
 ```jsx
 static function sum(a, b) {
    return a + b;
 }
 
-<div>The sum of 1 + 2 is ${sum(1, 2)}</div>
+<output>The sum of 1 + 2 is ${sum(1, 2)}</output>
 ```
 
-For more information, check out [issue #547](https://github.com/marko-js/marko/issues/547).
+For more information on the change, see [issue #547](https://github.com/marko-js/marko/issues/547).
