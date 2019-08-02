@@ -1,31 +1,31 @@
-Passing a string as a value for [dynamic attributes](https://markojs.com/docs/syntax/#dynamic-attributes) is deprecated. The examples below use the old `<div ${attrs}/>` syntax, but if you've run migrations these may use the new `...spread` syntax.
+Passing a string as a value for [dynamic attributes](https://markojs.com/docs/syntax/#dynamic-attributes) is deprecated. The examples below use the old `<div ${attrs}/>` syntax, but if you’ve run migrations these may use the new `...spread` syntax.
 
-## Examples
+## Conditionally rendering an attribute
 
-### To conditionally render an attribute
-
-**Old:**
 ```marko
-<div ${test ? "someAttr" : ""}/>
+<input ${input.isRequired ? "required" : ""}/>
 ```
 
-Instead you should use a [boolean attribute](https://markojs.com/docs/syntax/#boolean-attributes).
+Instead, use [boolean attributes](https://markojs.com/docs/syntax/#boolean-attributes):
 
-**New:**
 ```marko
-<div someAttr=test/>
+<input required=input.isRequired />
 ```
 
-### To provide multiple dynamic attributes
+**ℹ️ Note:** For attributes such as [`aria-expanded`](https://www.w3.org/TR/wai-aria-1.1/#aria-expanded) and [`contenteditable`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/contenteditable) that are specced to have meaning when their value is `"false"`, use the literal string `"false"`:
 
-**Old:**
+```marko
+<p aria-expanded="false" contenteditable='false'/>
+``` 
+
+## Providing multiple dynamic attributes
+
 ```marko
 <div ${`x=${foo} y="bar"`}/>
 ```
 
-Instead you should use [spread attributes](https://markojs.com/docs/syntax/#dynamic-attributes) with an object.
+Instead, use [dynamic spread attributes](https://markojs.com/docs/syntax/#dynamic-attributes) with an object.
 
-**New:**
 ```marko
-<div ...{ x:foo, y:"bar" }/>
+<div ...{ x: foo, y: "bar" }/>
 ```
