@@ -1,10 +1,11 @@
-The following component class definition will result in an error in a single-file UI component because `extends` is not allowed:
+The following component class definition in [a single-file component](https://markojs.com/docs/class-components/#single-file-components) will cause an error:
 
 ```jsx
 class MyComponent extends MyBaseComponent {
+  …
 }
 
-<div>...</div>
+<section>…</section>
 ```
 
-UI component classes should not need a class hierarchy.
+`extends` is not allowed inside component classes. Marko component classes should not need a class hierarchy.
