@@ -1,11 +1,74 @@
-The `<async-fragment>` tag has been deprecated in favor of using the `<await>` tag as shown below:
+The `<async-fragment>` tag and its friends are deprecated in favor of [the `<await>` tag](https://markojs.com/docs/core-tags/#await).
 
-* `<async-fragment data-provider=data.someData var="someVar" />` ➔ `<await (someVar from data.someData) />`
-* `<async-fragments />` ➔ `<await-reorder />`
-* `<async-fragment-placeholder>Loading...</async-fragment-placeholder>` ➔ `<await-placeholder>Loading...</await-placeholder>`
-* `<async-fragment-timeout>Request timed out</async-fragment-timeout>` ➔ `<await-timeout>Request timed out</await-timeout>`
-* `<async-fragment-error>Request errored</async-fragment-error />` ➔ `<await-error>Request errored</await-error>`
+The effect of the new tags is the same as their deprecated equivalents.
 
-The usage of the above tags is same as before.
+## Asynchronous data providers
 
-[Additional Info](https://markojs.com/docs/core-tags/#async-content)
+```marko
+<async-fragment data-provider=data.someData var="someVar" />
+```
+
+Instead, use:
+
+```marko
+<await (someVar from data.someData) />
+```
+
+## Asynchronous delivery of server-rendered templates
+
+```marko
+<async-fragments />
+```
+
+…becomes the `client-reorder` attribute on `<await>`:
+
+```marko
+<await client-reorder />
+```
+
+## Placeholders
+
+```marko
+<async-fragment-placeholder>Loading…</async-fragment-placeholder>
+```
+
+…becomes the `<@placeholder>` [attribute tag](https://markojs.com/docs/syntax/#attribute-tag) as a child of `<await>`:
+
+```marko
+<await>
+  <@placeholder>Loading…</@placeholder>
+</await>
+```
+
+## Errors
+
+```marko
+<async-fragment-error>Request errored</async-fragment-error />
+```
+
+Promise rejections now display content with `<@catch>` attribute tags:
+
+```marko
+<await>
+  <@catch>Request errored</@catch>
+</await>
+```
+
+## Timeouts
+
+```marko
+<async-fragment-timeout>Request timed out</async-fragment-timeout>
+```
+
+Timeout messages are now a special case of catching promise rejections, using `<@catch>` and a `timeout` attribute:
+
+```marko
+<await timeout=5000>
+  <@catch|err|>
+    <if(err.name === "TimeoutError")>Request timed out</if>
+  </@catch>
+</await>
+```
+
+
+
