@@ -1,11 +1,11 @@
-The `ref` attribute is deprecated in favor of using `key` attribute.
+The `ref` attribute is deprecated in favor of [the `key` attribute](https://markojs.com/docs/class-components/#key).
 
-#### Old
-````
+````marko
 <div ref="a" />
 ````
 
-#### New
-````
+…is now:
+
+````marko
 <div key="a" />
 ````
