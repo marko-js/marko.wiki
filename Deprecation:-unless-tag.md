@@ -1,14 +1,15 @@
-The `unless` tag is deprecated in favor of using `if` tag as shown below:
+The `<unless>` tag is deprecated in favor of inverting the expression inside [the `<if>` tag](https://markojs.com/docs/core-tags/#if-else-if-else).
 
-#### Old
-````
+```marko
 <unless(x)>
-  <span />
+ x is falsy!
 </unless>
-````
-#### New
-````
+```
+
+…becomes `<if>` with the unary negation operator (`!`):
+
+```marko
 <if(!x)>
-  <span />
+ x is falsy!
 </if>
-````
+```
