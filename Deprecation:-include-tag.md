@@ -1,18 +1,15 @@
-The `<include>` tag has been deprecated in favor of using either the `<${dynamic}/>` tag or a `${placeholder}`.
+The `<include>` tag is deprecated in favor of either [`<${dynamic}/>` tagnames](https://markojs.com/docs/syntax/#dynamic-tagname) or [dynamic text `${placeholders}`](https://markojs.com/docs/syntax/#dynamic-text).
 
-Here are some examples of how you can migrate your existing code:
+## Rendering another template via its path
 
-
-### When using include to render another template via providing a string path.
-
-**Old:**
 ```marko
 <include('../../layouts/site-layout.marko')>
-    Hello World
+  Hello World
 </include>
 ```
 
-**New:**
+…now uses [the `import` statement](https://markojs.com/docs/syntax/#importing-external-files) and a dynamic tagname:
+
 ```marko
 import Layout from "../../layouts/site-layout.marko"
 
@@ -21,52 +18,50 @@ import Layout from "../../layouts/site-layout.marko"
 </>
 ```
 
-### When using `data` to send in an object to be used inside template as (e.g. `data.foo`)
+## `data`/`input` to be used inside templates
 
 ```marko
-<include('../../layouts/site-layout.marko', data)>
-    Hello World
+<include('../../layouts/site-layout.marko', input)>
+  Hello World
 </include>
 ```
 
-**New:**
 ```marko
 import Layout from "../../layouts/site-layout.marko"
 
-<${Layout} ...data>
+<${Layout} ...input>
   Hello World
 </>
 ```
 
+## Rendering a dynamic `renderBody`
 
-### When using include to render a dynamic renderBody.
-
-**Old:**
 ```marko
 <include(input.body)/>
 ```
 
-**New:**
+This is now replaced completely by dynamic tagnames:
+
 ```marko
 <${input.body}/>
 ```
 
-### When using include to write an arbitrary string.
+## Writing arbitrary strings
 
-**Old:**
 ```marko
 $ const text = "hi"
 
-<div>
+<p>
   <include(text)/>
-</div>
+</p>
 ```
 
-**New:**
+This is now replaced entirely by dynamic text placeholders:
+
 ```marko
 $ const text = "hi"
 
-<div>
+<p>
   ${text}
-</div>
+</p>
 ```
