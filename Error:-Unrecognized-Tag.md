@@ -28,7 +28,7 @@ For example, say we want to use [the Accelerated Mobile Pages’ `<amp-app-banne
 <amp-app-banner layout="nodisplay" id="demo-app-banner-2134">
 ```
 
-`src/html-elements.json`:
+`src/components/hello/html-elements.json`:
 
 ```json
 {
