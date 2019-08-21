@@ -1,18 +1,13 @@
-Using a partial dynamic tag (`<partial-${dynamic}>`) has been deprecated to prefer the regular dynamic tag with string concatenation. There where limited use cases for this alternative shorthand, and it was previously not documented.
+Partial dynamic tags (`<partial-${dynamic}>`) are deprecated to prefer the regular dynamic tag with string concatenation. There were limited use cases for this alternative shorthand, and it was previously undocumented.
 
-Here’s what it looks like to move from the partial dynamic tag syntax, to a regular dynamic tag:
+Here’s what it looks like to move from the partial dynamic tag syntax:
 
 ```marko
-<h${input.size} class="my-class" foo="bar">
-    My nested content
-</>
-
+<h${input.size}></>
 ```
 
-The preferred syntax to achieve this:
+…to a regular dynamic tag:
 
 ```marko
-<${"h" + input.size} class="my-class" foo="bar">
-    My nested content
-</>
+<${"h" + input.size}></>
 ```
