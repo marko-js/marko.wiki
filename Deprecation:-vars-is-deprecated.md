@@ -8,7 +8,7 @@ In the usage of the tag, remove the `var` attribute and receive the variable as 
 
 ```diff
 - <date-now var="now">
-+ <date-now|now|
++ <date-now|now|>
     The current time is ${now.time}.
     The current date is ${now.dayOfWeek}, ${now.month} ${now.dayOfMonth}, ${now.year}
   </date-now>
