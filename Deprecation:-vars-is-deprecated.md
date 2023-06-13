@@ -15,7 +15,7 @@ In the usage of the tag, remove the `var` attribute and receive the variable as 
 ```
 
 
-And we update the `<date-now>` custom tag to remove the vars property in the [taglib/date-now/marko-tag.json](https://github.com/marko-js-samples/scoped-variables/blob/072da134beb8562459d8a32a1109a6ba7a973257/taglib/date-now/marko-tag.json) file:
+And update the `<date-now>` custom tag to remove the `vars` property in the [taglib/date-now/marko-tag.json](https://github.com/marko-js-samples/scoped-variables/blob/072da134beb8562459d8a32a1109a6ba7a973257/taglib/date-now/marko-tag.json) file:
 ```diff
   {
     "renderer": "./renderer",
