@@ -1,4 +1,4 @@
-`var` and `vars` are deprecated. Use tag parameters instead.
+The `var` and `vars` taglib properties are deprecated. Use tag parameters instead.
 
 ## Example
 
